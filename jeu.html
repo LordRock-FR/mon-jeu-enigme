@@ -1,38 +1,74 @@
- <h1>À VOUS DE JOUER !</h1>
 
-    <div class="chronometre">
-        <p>Temps restant</p>
-        <div id="compteARebours">60:00</div>
-    </div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Énigmes - Le Grand Défi</title>
+    <link rel="stylesheet" href="jeu.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
 
-    <div class="enigmes">
-        <h2>Choisis ton énigme</h2>
+<body>
 
-        <select id="choixEnigme">
-            <option value="1">Énigme 1</option>
-            <option value="2">Énigme 2</option>
-            <option value="3">Énigme 3</option>
-            <option value="4">Énigme 4</option>
-            <option value="5">Énigme 5</option>
-            <option value="6">Énigme 6</option>
-            <option value="7">Énigme 7</option>
-            <option value="8">Énigme 8</option>
-            <option value="9">Énigme 9</option>
-            <option value="10">Énigme 10</option>
-            <option value="11">Énigme 11</option>
-            <option value="12">Énigme 12</option>
-            <option value="13">Énigme 13</option>
-            <option value="14">Énigme 14</option>
-            <option value="15">Énigme 15</option>
-            <option value="16">Énigme 16</option>
-            <option value="17">Énigme 17</option>
-            <option value="18">Énigme 18</option>
-            <option value="19">Énigme 19</option>
-            <option value="20">Énigme 20</option>
-        </select>
+    <div class="fond"></div>
+    <div class="voile"></div>
 
-        <button id="boutonOuvrir">OUVRIR L'ÉNIGME</button>
-    </div>
+    <header class="entete">
+        <a href="index.html" class="retour">← ACCUEIL</a>
+        <div class="logo">✦ LE GRAND DÉFI ✦</div>
+        <div class="numero">MISSION N° 01</div>
+    </header>
+
+    <main class="contenu">
+
+        <section class="intro">
+            <p class="surtitre">LE TEMPS EST COMPTÉ</p>
+            <h1>À VOUS DE <span>JOUER</span></h1>
+            <p class="description">
+                Résolvez les énigmes et découvrez les secrets cachés.
+                Chaque seconde compte...
+            </p>
+        </section>
+
+        <section class="timer-section">
+            <div class="timer-cercle">
+                <svg viewBox="0 0 220 220">
+                    <circle class="cercle-fond" cx="110" cy="110" r="96"/>
+                    <circle class="cercle-progression" id="progression"
+                        cx="110" cy="110" r="96"/>
+                </svg>
+
+                <div class="timer-interieur">
+                    <span class="timer-label">TEMPS RESTANT</span>
+                    <div id="timer">60:00</div>
+                    <span class="timer-unite">MINUTES : SECONDES</span>
+                </div>
+            </div>
+
+            <div class="timer-message" id="messageTimer">
+                ✦ Que le défi commence ! ✦
+            </div>
+        </section>
+
+        <section class="enigmes-section">
+            <div class="titre-liste">
+                <div>
+                    <p class="surtitre">VOTRE PARCOURS</p>
+                    <h2>LES 20 ÉNIGMES</h2>
+                </div>
+                <div class="compteur-enigmes">20 DÉFIS</div>
+            </div>
+
+            <div class="liste-enigmes" id="listeEnigmes"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        LE GRAND DÉFI — CHAQUE ÉNIGME VOUS RAPPROCHE DE LA VÉRITÉ
+    </footer>
 
     <script src="jeu.js"></script>
 
