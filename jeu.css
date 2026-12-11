@@ -1,4 +1,6 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -7,95 +9,103 @@
 
 body {
     min-height: 100vh;
-    background: #080e1c;
-    color: white;
+    background: #080f1c;
+    color: #f5ead5;
     font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    position: relative;
 }
 
 .fond {
     position: fixed;
     inset: 0;
-    z-index: -2;
     background:
-        linear-gradient(rgba(5, 10, 23, 0.88), rgba(5, 10, 23, 0.96)),
-        url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85")
-        center / cover;
+        radial-gradient(circle at 50% 20%, rgba(35, 57, 83, 0.6), transparent 55%),
+        linear-gradient(135deg, #101d30, #070d18 70%);
+    z-index: -2;
 }
 
 .voile {
     position: fixed;
     inset: 0;
+    background: rgba(5, 10, 20, 0.25);
     z-index: -1;
-    background: radial-gradient(circle at top, rgba(174, 126, 54, 0.12), transparent 55%);
     pointer-events: none;
 }
 
+/* EN-TÊTE */
+
 .entete {
-    height: 75px;
-    padding: 0 7%;
+    width: 100%;
+    padding: 25px 6%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid rgba(220, 180, 110, 0.2);
-    background: rgba(5, 10, 23, 0.65);
+    border-bottom: 1px solid rgba(232, 196, 126, 0.2);
 }
 
 .retour {
-    color: #c7a46a;
+    color: #d7bd8a;
     text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.retour:hover {
+    color: #fff;
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    color: #e8c47e;
+    letter-spacing: 3px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.numero {
+    color: #a9a18f;
     font-size: 11px;
     letter-spacing: 2px;
 }
 
-.logo {
-    color: #e7c47e;
-    font-family: 'Cinzel', serif;
-    font-size: 15px;
-    letter-spacing: 3px;
-}
-
-.numero {
-    color: #8992a4;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
+/* CONTENU */
 
 .contenu {
-    width: min(850px, 92%);
-    margin: auto;
-    padding: 45px 0 60px;
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 55px 0;
 }
 
 .intro {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 45px;
 }
 
 .surtitre {
-    color: #c9a15d;
-    font-size: 10px;
+    color: #c9a96e;
+    font-size: 11px;
     letter-spacing: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
-h1, h2 {
+.intro h1 {
     font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 600;
     letter-spacing: 3px;
 }
 
-h1 {
-    font-size: clamp(30px, 6vw, 48px);
-}
-
-h1 span {
-    color: #e5bd73;
+.intro h1 span {
+    color: #e8c47e;
 }
 
 .description {
-    margin-top: 12px;
-    color: #aeb6c5;
-    font-size: 13px;
+    color: #b7b4ad;
+    font-size: 14px;
     line-height: 1.8;
+    margin-top: 15px;
 }
 
 /* COMPTE À REBOURS */
@@ -104,14 +114,13 @@ h1 span {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 25px 0 55px;
+    margin: 45px 0 65px;
 }
 
 .timer-cercle {
-    position: relative;
     width: 220px;
     height: 220px;
-    filter: drop-shadow(0 0 20px rgba(211, 165, 88, 0.13));
+    position: relative;
 }
 
 .timer-cercle svg {
@@ -120,18 +129,20 @@ h1 span {
     transform: rotate(-90deg);
 }
 
-.cercle-fond {
+.cercle-fond,
+.cercle-progression {
     fill: none;
-    stroke: rgba(255,255,255,0.09);
     stroke-width: 5;
 }
 
+.cercle-fond {
+    stroke: rgba(232, 196, 126, 0.15);
+}
+
 .cercle-progression {
-    fill: none;
-    stroke: #e3b969;
-    stroke-width: 5;
+    stroke: #d9b66f;
     stroke-linecap: round;
-    stroke-dasharray: 603.19;
+    stroke-dasharray: 603;
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 1s linear;
 }
@@ -146,55 +157,56 @@ h1 span {
 }
 
 .timer-label {
-    color: #c9a15d;
+    color: #b9a77f;
     font-size: 10px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 }
 
 #timer {
+    color: #f5dfad;
     font-family: 'Cinzel', serif;
-    font-size: 48px;
-    font-weight: 700;
-    color: #fff0cf;
-    margin: 7px 0;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 20px rgba(227,185,105,0.3);
+    font-size: 43px;
+    margin: 5px 0;
 }
 
 .timer-unite {
-    color: #8992a4;
-    font-size: 8px;
+    color: #8e9299;
+    font-size: 9px;
     letter-spacing: 2px;
 }
 
 .timer-message {
-    margin-top: 20px;
-    color: #d7b574;
-    font-family: 'Cinzel', serif;
+    color: #c9ad78;
     font-size: 12px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+    margin-top: 22px;
     text-align: center;
 }
 
 /* LISTE DES ÉNIGMES */
 
+.enigmes-section {
+    margin-top: 30px;
+}
+
 .titre-liste {
     display: flex;
     justify-content: space-between;
-    align-items: end;
-    padding-bottom: 18px;
-    border-bottom: 1px solid rgba(220,180,110,0.25);
-    margin-bottom: 18px;
+    align-items: center;
+    margin-bottom: 25px;
 }
 
 .titre-liste h2 {
-    font-size: 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 2px;
 }
 
 .compteur-enigmes {
-    color: #c9a15d;
-    border: 1px solid rgba(220,180,110,0.4);
-    padding: 8px 12px;
+    color: #d8b979;
+    border: 1px solid rgba(216, 185, 121, 0.4);
+    padding: 9px 15px;
     font-size: 10px;
     letter-spacing: 2px;
 }
@@ -208,106 +220,145 @@ h1 span {
 .carte-enigme {
     display: flex;
     align-items: center;
-    gap: 18px;
-    width: 100%;
-    min-height: 76px;
-    padding: 14px 20px;
-    color: white;
+    gap: 20px;
+    padding: 20px 24px;
     text-decoration: none;
-    background: linear-gradient(110deg, rgba(24,34,53,0.95), rgba(13,21,36,0.95));
-    border: 1px solid rgba(218,178,107,0.19);
+    color: #eee5d4;
+    background: rgba(21, 34, 52, 0.85);
+    border: 1px solid rgba(208, 178, 119, 0.2);
     border-radius: 5px;
-    transition: 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 .carte-enigme:hover {
-    transform: translateX(6px);
-    border-color: #d8b16b;
-    background: linear-gradient(110deg, rgba(58,46,31,0.8), rgba(19,28,44,0.95));
-    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    background: rgba(42, 57, 77, 0.95);
+    border-color: #c9a96e;
+    transform: translateX(5px);
 }
 
 .numero-enigme {
     width: 43px;
     height: 43px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border: 1px solid #b68b4d;
-    color: #e5bd73;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #a88d5b;
+    border-radius: 50%;
+    color: #e8c47e;
     font-family: 'Cinzel', serif;
-    font-size: 17px;
 }
 
 .texte-enigme {
     flex: 1;
-    text-align: left;
+    font-size: 14px;
 }
 
 .texte-enigme strong {
-    display: block;
+    color: #e8c47e;
     font-family: 'Cinzel', serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
-
-.texte-enigme small {
-    display: block;
-    margin-top: 5px;
-    color: #8992a4;
-    font-size: 10px;
+    font-weight: 500;
 }
 
 .fleche {
-    color: #d9b36f;
-    font-size: 23px;
-    transition: transform 0.25s;
+    color: #d2b579;
+    font-size: 22px;
 }
 
-.carte-enigme:hover .fleche {
-    transform: translateX(5px);
+/* SCORE TOTAL */
+
+.score-total {
+    text-align: center;
+    color: #e8c47e;
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin: 20px 0 25px;
 }
+
+/* ÉNIGME RÉUSSIE */
+
+.carte-enigme.enigme-reussie {
+    background: rgba(55, 62, 70, 0.55);
+    border-color: rgba(160, 170, 180, 0.25);
+    opacity: 0.7;
+    cursor: default;
+}
+
+.enigme-reussie .numero-enigme {
+    color: #aab3bd;
+    border-color: #7e8996;
+}
+
+.enigme-reussie .texte-enigme strong,
+.enigme-reussie .fleche {
+    color: #aab3bd;
+}
+
+.statut-reussi {
+    color: #a9d8ae !important;
+    font-weight: 600;
+}
+
+/* ÉNIGME BLOQUÉE */
+
+.carte-enigme.enigme-bloquee {
+    border-color: rgba(190, 130, 75, 0.3);
+    background: rgba(35, 29, 27, 0.85);
+    cursor: not-allowed;
+}
+
+.enigme-bloquee .numero-enigme {
+    border-color: #98734c;
+    color: #c9a15d;
+}
+
+.statut-bloque {
+    color: #e5a56d !important;
+    font-weight: 500;
+}
+
+/* PIED DE PAGE */
 
 footer {
-    padding: 25px 15px;
     text-align: center;
-    border-top: 1px solid rgba(220,180,110,0.15);
-    color: #788296;
-    font-size: 9px;
+    padding: 30px 15px;
+    color: #777e88;
+    font-size: 10px;
     letter-spacing: 2px;
+    border-top: 1px solid rgba(232, 196, 126, 0.12);
 }
+
+/* MOBILE */
 
 @media (max-width: 600px) {
     .entete {
-        padding: 0 4%;
-        height: 65px;
+        padding: 20px 4%;
+        gap: 10px;
     }
 
     .logo {
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 1px;
     }
 
+    .retour,
     .numero {
-        font-size: 8px;
-    }
-
-    .retour {
         font-size: 9px;
+        letter-spacing: 1px;
     }
 
     .contenu {
-        padding-top: 35px;
+        width: 92%;
+        padding: 40px 0;
     }
 
-    .timer-cercle {
-        width: 195px;
-        height: 195px;
+    .intro h1 {
+        font-size: 29px;
     }
 
-    #timer {
-        font-size: 42px;
+    .description {
+        font-size: 12px;
     }
 
     .titre-liste h2 {
@@ -315,11 +366,22 @@ footer {
     }
 
     .carte-enigme {
-        padding: 12px;
+        padding: 15px;
         gap: 12px;
     }
 
-    .texte-enigme strong {
+    .texte-enigme {
         font-size: 12px;
+    }
+
+    .numero-enigme {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    footer {
+        font-size: 8px;
+        line-height: 1.8;
     }
 }

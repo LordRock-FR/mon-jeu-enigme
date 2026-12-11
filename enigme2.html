@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énigme 2 - Le Grand Défi</title>
+    <link rel="stylesheet" href="enigme.css">
+</head>
+
+<body data-numero="2"
+    data-reponse="L'avenir"
+    data-points="150"
+    data-delai="2"
+    data-tentatives-max="3">
+
+    <main class="page-enigme">
+
+        <a href="jeu.html" class="retour">← RETOUR AUX ÉNIGMES</a>
+
+        <p class="surtitre">LE MYSTÈRE CONTINUE</p>
+        <h1>ÉNIGME N° 2</h1>
+
+        <section class="carte">
+
+            <p class="points">✦ 150 POINTS À GAGNER ✦</p>
+
+            <p class="question">
+                Je suis toujours devant toi, mais tu ne peux jamais
+                me voir. Je n'existe pas encore, pourtant tu rêves
+                souvent de moi. Qui suis-je ?
+            </p>
+
+            <form id="formEnigme">
+
+                <input
+                    type="text"
+                    name="mot"
+                    class="reponse"
+                    placeholder="Écris ta réponse ici..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" class="verifier" id="verifier">
+                    VALIDER MA RÉPONSE
+                </button>
+
+            </form>
+
+            <p id="message" class="message"></p>
+            <p id="score" class="score"></p>
+
+        </section>
+
+        <a href="jeu.html" class="retour-liste">
+            Retourner à la liste des énigmes
+        </a>
+
+    </main>
+
+    <script src="enigme.js"></script>
+
+</body>
+</html>

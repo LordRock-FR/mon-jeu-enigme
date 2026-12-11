@@ -163,3 +163,25 @@ footer {
         font-size: 8px;
     }
 }
+
+/* BOUTON RÉINITIALISATION */
+
+.bouton-reset {
+    display: block;
+    margin: 30px auto;
+    padding: 14px 22px;
+    background: transparent;
+    border: 1px solid #a77b54;
+    color: #d6a879;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bouton-reset:hover {
+    background: rgba(167, 123, 84, 0.2);
+    border-color: #e8c47e;
+    color: #e8c47e;
+}

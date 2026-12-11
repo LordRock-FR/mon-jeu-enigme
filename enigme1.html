@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Énigme 1 - Le Grand Défi</title>
+    <link rel="stylesheet" href="enigme.css">
+</head>
+
+<body data-numero="1"
+    data-reponse="coffre"
+    data-points="100"
+    data-delai="1"
+    data-tentatives-max="3">
+
+    <main class="page-enigme">
+
+        <a href="jeu.html" class="retour">← RETOUR AUX ÉNIGMES</a>
+
+        <p class="surtitre">PREMIER MYSTÈRE</p>
+        <h1>ÉNIGME N° 1</h1>
+
+        <section class="carte">
+
+            <p class="points">✦ 100 POINTS À GAGNER ✦</p>
+
+            <p class="question">
+                De quoi parle le capitain ?
+            </p>
+
+            <form id="formEnigme">
+
+                <div class="choix">
+                    <label for="reponse">
+                        INSCRIVEZ VOTRE RÉPONSE :
+                    </label>
+
+                    <input
+                        type="text"
+                        id="reponse"
+                        name="reponse"
+                        placeholder="Votre réponse..."
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+
+                <br>
+
+                <button type="submit" class="verifier" id="verifier">
+                    VALIDER MA RÉPONSE
+                </button>
+
+            </form>
+
+            <p id="message" class="message"></p>
+            <p id="score" class="score"></p>
+
+        </section>
+
+        <a href="jeu.html" class="retour-liste">
+            Retourner à la liste des énigmes
+        </a>
+
+    </main>
+
+    <script src="enigme.js"></script>
+
+</body>
+</html>
