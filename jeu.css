@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 
 * {
     margin: 0;
@@ -19,9 +19,14 @@ body {
 .fond {
     position: fixed;
     inset: 0;
+
     background:
-        radial-gradient(circle at 50% 20%, rgba(35, 57, 83, 0.6), transparent 55%),
-        linear-gradient(135deg, #101d30, #070d18 70%);
+        linear-gradient(
+            rgba(5, 10, 20, 0.55),
+            rgba(5, 10, 20, 0.82)
+        ),
+        url("menu-pirate.png") center center / cover no-repeat;
+
     z-index: -2;
 }
 
@@ -383,5 +388,27 @@ footer {
     footer {
         font-size: 8px;
         line-height: 1.8;
+    }
+}
+.drapeau-famille {
+    width: 65px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.drapeau-famille img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 600px) {
+    .drapeau-famille {
+        width: 48px;
+        height: 38px;
     }
 }

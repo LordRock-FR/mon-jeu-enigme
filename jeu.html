@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Les Énigmes - Le Grand Défi</title>
+    <title>Les 30 Énigmes - Le Grand Défi</title>
 
     <link rel="stylesheet" href="jeu.css">
 
@@ -21,52 +21,94 @@
 
     <header class="entete">
         <a href="index.html" class="retour">← ACCUEIL</a>
+
         <div class="logo">✦ LE GRAND DÉFI ✦</div>
+
         <div class="numero">MISSION N° 01</div>
     </header>
 
     <main class="contenu">
 
         <section class="intro">
+
             <p class="surtitre">LE TEMPS EST COMPTÉ</p>
+
             <h1>À VOUS DE <span>JOUER</span></h1>
+
             <p class="description">
-                Résolvez les énigmes et découvrez les secrets cachés.
+                30 énigmes vous attendent.
+                Découvrez les secrets cachés et trouvez le trésor.
                 Chaque seconde compte...
             </p>
+
         </section>
 
         <section class="timer-section">
+
             <div class="timer-cercle">
+
                 <svg viewBox="0 0 220 220">
-                    <circle class="cercle-fond" cx="110" cy="110" r="96"/>
-                    <circle class="cercle-progression" id="progression"
-                        cx="110" cy="110" r="96"/>
+
+                    <circle
+                        class="cercle-fond"
+                        cx="110"
+                        cy="110"
+                        r="96"
+                    />
+
+                    <circle
+                        class="cercle-progression"
+                        id="progression"
+                        cx="110"
+                        cy="110"
+                        r="96"
+                    />
+
                 </svg>
 
                 <div class="timer-interieur">
-                    <span class="timer-label">TEMPS RESTANT</span>
+
+                    <span class="timer-label">
+                        TEMPS RESTANT
+                    </span>
+
                     <div id="timer">60:00</div>
-                    <span class="timer-unite">MINUTES : SECONDES</span>
+
+                    <span class="timer-unite">
+                        MINUTES : SECONDES
+                    </span>
+
                 </div>
+
             </div>
 
             <div class="timer-message" id="messageTimer">
                 ✦ Que le défi commence ! ✦
             </div>
+
         </section>
 
         <section class="enigmes-section">
+
             <div class="titre-liste">
+
                 <div>
                     <p class="surtitre">VOTRE PARCOURS</p>
-                    <h2>LES 20 ÉNIGMES</h2>
+
+                    <h2>LES 30 ÉNIGMES</h2>
                 </div>
 
-                <div class="compteur-enigmes">20 DÉFIS</div>
+                <div class="compteur-enigmes">
+                    30 DÉFIS
+                </div>
+
             </div>
 
-            <div class="liste-enigmes" id="listeEnigmes"></div>
+            <div
+                class="liste-enigmes"
+                id="listeEnigmes">
+            </div>
+
         </section>
 
     </main>

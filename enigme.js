@@ -97,7 +97,9 @@ function formaterTemps(ms) {
 function verifierEtat() {
     if (reussites.includes(numero)) {
         bloquerFormulaire();
+
         if (bouton) bouton.textContent = "ÉNIGME RÉUSSIE";
+
         afficherMessage("✦ Cette énigme a déjà été réussie !", "succes");
         return;
     }
@@ -106,8 +108,15 @@ function verifierEtat() {
 
     if (nombreTentatives >= tentativesMax) {
         bloquerFormulaire();
+
         if (bouton) bouton.textContent = "ÉNIGME TERMINÉE";
-        afficherMessage("✦ Vous avez utilisé vos 3 tentatives. Cette énigme est définitivement bloquée.", "erreur");
+
+        afficherMessage(
+            "✦ Vous avez utilisé vos " + tentativesMax +
+            " tentatives. Cette énigme est définitivement bloquée.",
+            "erreur"
+        );
+
         return;
     }
 
@@ -127,6 +136,7 @@ function actualiserBlocage() {
         );
 
         if (bouton) bouton.textContent = "ÉNIGME EN PAUSE";
+
         return;
     }
 
@@ -188,7 +198,17 @@ formulaire.addEventListener("submit", function(event) {
         return;
     }
 
-    if (normaliser(reponse).includes(normaliser(bonneReponse))) {
+    /* CORRECTION : ÉGALITÉ EXACTE */
+
+        const reponseNormalisee = normaliser(reponse);
+        const bonneReponseNormalisee = normaliser(bonneReponse);
+
+        const estCorrecte = document.body.dataset.modeReponse === "contient"
+            ? reponseNormalisee.includes(bonneReponseNormalisee)
+            : reponseNormalisee === bonneReponseNormalisee;
+
+        if (estCorrecte) {
+
         if (!reussites.includes(numero)) {
             score += points;
             reussites.push(numero);
@@ -213,6 +233,7 @@ formulaire.addEventListener("submit", function(event) {
         }, 2000);
 
     } else {
+
         tentatives[numero] = nombreTentatives + 1;
         delete blocages[numero];
 
@@ -221,17 +242,20 @@ formulaire.addEventListener("submit", function(event) {
         const restantes = tentativesMax - tentatives[numero];
 
         if (restantes <= 0) {
+
             clearInterval(actualisation);
             bloquerFormulaire();
 
             if (bouton) bouton.textContent = "ÉNIGME TERMINÉE";
 
             afficherMessage(
-                "✦ Mauvaise réponse. Vous avez épuisé vos 3 tentatives. Cette énigme est définitivement bloquée !",
+                "✦ Mauvaise réponse. Vous avez épuisé vos " +
+                tentativesMax + " tentatives. Cette énigme est définitivement bloquée !",
                 "erreur"
             );
 
         } else {
+
             blocages[numero] = Date.now() + dureeBlocage;
             sauvegarder();
 
