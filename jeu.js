@@ -138,7 +138,7 @@ function construireListe() {
 
         <div class="drapeau-famille">
             <img
-            src="drapeau ${familleIndex}.PNG"
+            src="drapeau ${familleIndex}.png"
             alt="Drapeau famille ${familleIndex}"
             >
         </div>
